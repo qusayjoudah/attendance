@@ -1,0 +1,14 @@
+{
+  "name": "تسجيل الحضور — ثانوية المتفوقين في الرفاعي",
+  "short_name": "الحضور",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14395E",
+  "theme_color": "#14395E",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

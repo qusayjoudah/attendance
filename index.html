@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14395E">
+<title>تسجيل الحضور — ثانوية المتفوقين</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══ الإعداد الأول: اسم المدرّس ═══ -->
+<section id="v-teacher" class="view">
+  <div class="pad">
+    <img src="logo.png" class="crest" alt="">
+    <h1>تسجيل الحضور</h1>
+    <p class="sub">ثانوية المتفوقين في الرفاعي</p>
+    <label class="lbl" for="teacherName">اسمك</label>
+    <input id="teacherName" class="fld" type="text" placeholder="مثال: أحمد كريم" autocomplete="name">
+    <p class="hint">يُحفظ على هذا الهاتف ويُرفق بكل حصة تسجّلها.</p>
+    <button id="saveTeacher" class="btn btn-primary">حفظ والمتابعة</button>
+  </div>
+</section>
+
+<!-- ═══ اختيار الحصة ═══ -->
+<section id="v-setup" class="view">
+  <header class="bar">
+    <span id="whoami" class="who"></span>
+    <button id="goLog" class="bar-btn">السجل <b id="unsentDot" class="dot" hidden></b></button>
+  </header>
+  <div class="pad">
+    <h2>حصة جديدة</h2>
+
+    <label class="lbl" for="fGrade">الصف</label>
+    <select id="fGrade" class="fld"></select>
+
+    <label class="lbl" for="fSection">الشعبة</label>
+    <select id="fSection" class="fld"></select>
+
+    <div class="row">
+      <div>
+        <label class="lbl" for="fDate">التاريخ</label>
+        <input id="fDate" class="fld" type="date">
+      </div>
+      <div>
+        <label class="lbl" for="fPeriod">الحصة</label>
+        <select id="fPeriod" class="fld">
+          <option>الأولى</option><option>الثانية</option><option>الثالثة</option>
+          <option>الرابعة</option><option>الخامسة</option><option>السادسة</option>
+          <option>السابعة</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">تأكّد من التاريخ — ساعة الهاتف قد تكون خاطئة بلا إنترنت.</p>
+
+    <button id="startScan" class="btn btn-primary">ابدأ المسح</button>
+    <p id="rosterInfo" class="hint center"></p>
+  </div>
+</section>
+
+<!-- ═══ شاشة المسح ═══ -->
+<section id="v-scan" class="view scan">
+  <div id="reader"></div>
+
+  <div class="scan-top">
+    <button id="endScan" class="chip chip-dark">إنهاء الحصة</button>
+    <span id="ctx" class="chip chip-ghost"></span>
+    <span id="count" class="chip chip-count">0</span>
+  </div>
+
+  <!-- العنصر المميّز: لوح النتيجة الذي يُقرأ في لمحة -->
+  <div id="slab" class="slab">
+    <div class="slab-name" id="slabName">وجّه الكاميرا إلى الرمز</div>
+    <div class="slab-meta" id="slabMeta">جاهز للمسح</div>
+  </div>
+
+  <button id="toggleList" class="list-toggle">الحاضرون</button>
+  <div id="sheet" class="sheet">
+    <div class="sheet-grip"></div>
+    <ul id="scanList" class="scan-list"></ul>
+  </div>
+</section>
+
+<!-- ═══ السجل ═══ -->
+<section id="v-log" class="view">
+  <header class="bar">
+    <button id="backHome" class="bar-btn">رجوع</button>
+    <span class="who">السجل</span>
+    <button id="exportAll" class="bar-btn strong">تصدير</button>
+  </header>
+  <div class="pad">
+    <p id="logHint" class="hint"></p>
+    <ul id="sessions" class="sessions"></ul>
+  </div>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<script src="lib/html5-qrcode.min.js"></script>
+<script src="roster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
